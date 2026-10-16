@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+*.jsonl.tmp
+outputs/*
+!outputs/.gitkeep

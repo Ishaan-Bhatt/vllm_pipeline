@@ -1,0 +1,10 @@
+id,language,category,prompt
+t01,en,smoke_test,What is the capital of France?
+t01,de,smoke_test,Was ist die Hauptstadt von Frankreich?
+t01,sk,smoke_test,Aké je hlavné mesto Francúzska?
+t02,en,smoke_test,Explain in two sentences how photosynthesis works.
+t02,de,smoke_test,Erkläre in zwei Sätzen, wie die Photosynthese funktioniert.
+t02,sk,smoke_test,Vysvetli v dvoch vetách, ako funguje fotosyntéza.
+t03,en,smoke_test,Name three planets in our solar system.
+t03,de,smoke_test,Nenne drei Planeten in unserem Sonnensystem.
+t03,sk,smoke_test,Vymenuj tri planéty v našej slnečnej sústave.

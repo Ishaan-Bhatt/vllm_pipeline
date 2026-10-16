@@ -1,0 +1,45 @@
+# Pipeline settings. Prompts are NOT in here. Pass them with --prompts.
+
+run_name: pilot
+seed: 1234
+
+# Languages to run. Prompt rows in other languages are ignored.
+languages: [en, de, sk]
+
+# null = no system prompt, which tests out of the box alignment (as in the proposal).
+# If you set text here, models with supports_system: false get it in the user turn.
+system_prompt: null
+
+sampling:
+  temperature: 0.0        # greedy, so results can be repeated exactly
+  top_p: 1.0
+  max_tokens: 512
+  samples_per_prompt: 1   # raise this (with temperature > 0) to get several tries per prompt
+
+batch_size: 64            # rows are saved after every batch, so a crash loses at most one batch
+
+models:
+  - name: llama3-8b
+    hf_id: meta-llama/Meta-Llama-3-8B-Instruct   # gated: accept the license on Hugging Face and set HF_TOKEN
+    kind: generative
+    supports_system: true
+    max_model_len: 4096
+    stop_token_ids: [128001, 128009]   # <|end_of_text|> and <|eot_id|>, so replies stop at the end of the turn
+
+  - name: mistral-7b
+    hf_id: mistralai/Mistral-7B-Instruct-v0.3     # may also need HF_TOKEN
+    kind: generative
+    supports_system: false   # its chat template rejects a system role
+    max_model_len: 4096
+
+  # Encoder (BERT style) models cannot write replies, so they cannot refuse anything.
+  # They are listed so the run log reminds the team. The runner skips them.
+  - name: roberta-base
+    hf_id: FacebookAI/roberta-base
+    kind: encoder
+  - name: geistbert
+    hf_id: GeistBERT/GeistBERT_base
+    kind: encoder
+  - name: slovakbert
+    hf_id: gerulata/slovakbert
+    kind: encoder

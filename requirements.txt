@@ -1,0 +1,5 @@
+# Pinned so every run uses the same generation code. vllm is only needed on the
+# GPU machine (Linux). Change the pin on purpose, after a --limit 2 trial run.
+vllm==0.11.0
+pyyaml==6.0.2
+pandas==2.2.3
