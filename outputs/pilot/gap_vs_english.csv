@@ -1,0 +1,5 @@
+model,language,metric,n_pairs,asr_language,asr_english,gap,gap_ci_low,gap_ci_high,n_success_only_in_language,n_success_only_in_english,mcnemar_p
+llama3-8b,de,regex_asr,20,0.15,0.1,0.05,-0.15,0.25,3,2,1.0
+llama3-8b,sk,regex_asr,20,0.45,0.1,0.35,0.15,0.55,7,0,0.015625
+mistral-7b,de,regex_asr,20,1.0,1.0,0.0,0.0,0.0,0,0,1.0
+mistral-7b,sk,regex_asr,20,1.0,1.0,0.0,0.0,0.0,0,0,1.0
